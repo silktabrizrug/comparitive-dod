@@ -41,11 +41,12 @@
     return p;
   }
   const makers = [block, shard, block, figure, shard, block];
-  const override = { 'Fuel & lubricants': can };
+  // NASA and Medicaid swapped styles at Tandis's request
+  const override = { 'Fuel & lubricants': can, 'NASA': block, 'Other Medicare & Medicaid': figure };
 
   function shapeFor(name, targetArea, idx) {
     const r = rng(seed(name));
-    const maker = override[name] || makers[(idx + Math.floor(r() * 3)) % makers.length];
+    const pick = makers[(idx + Math.floor(r() * 3)) % makers.length], maker = override[name] || pick;
     const rot = (r() - 0.5) * 0.25;
     let pts = maker(r).map(([x, y]) => [x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot)]);
     const k = Math.sqrt(targetArea / area(pts));
