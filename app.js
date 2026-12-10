@@ -123,7 +123,6 @@
   });
 
   // ---------- interaction: highlight an item and its closest-amount counterpart ----------
-  let pinned = null;
   function show(d) {
     root.classed('dim', !!d);
     root.selectAll('.on').classed('on', false);
@@ -132,9 +131,8 @@
       linkLayer.selectAll('.link.p' + d.i).each(function () { this.parentNode.appendChild(this); });
     }
   }
-  g.on('mouseenter focus', (e, d) => { if (!pinned) show(d); })
-   .on('mouseleave blur', () => { if (!pinned) show(null); })
-   .on('click', (e, d) => { e.stopPropagation(); pinned = pinned === d ? null : d; show(pinned || d); })
-   .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pinned = pinned === d ? null : d; show(pinned || d); } });
-  svg.on('click', () => { pinned = null; show(null); });
+  g.on('mouseenter focus', (e, d) => show(d))
+   .on('mouseleave blur', () => show(null))
+   .on('click', (e, d) => { e.stopPropagation(); show(d); }); // tap on touch screens
+  svg.on('click', () => show(null));
 })();
