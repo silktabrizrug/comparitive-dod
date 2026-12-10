@@ -33,11 +33,19 @@
     pts.push([hw * 0.75, -0.22], [bw * 0.75, -0.08 + J(r)], [bw + J(r), 0.35], [bw * 0.92, 1], [-bw * 0.95, 1], [-bw + J(r), 0.35], [-bw * 0.75, -0.08 + J(r)], [-hw * 0.75, -0.22]);
     return pts;
   }
+  function can(r) { // jerrycan-like silhouette: body, angled spout, handle tab
+    const w = 0.75, h = 1, p = [];
+    p.push([-w, -h * 0.7 + J(r)], [-w * 0.55, -h + J(r)], [-w * 0.1, -h], [-w * 0.1, -h * 1.15], [w * 0.15, -h * 1.15], [w * 0.15, -h]);
+    p.push([w * 0.35, -h + J(r) * 0.5], [w * 0.55, -h * 1.35], [w * 0.8, -h * 1.25], [w * 0.65, -h * 0.9], [w + J(r), -h * 0.75]);
+    p.push([w + J(r), h * 0.2], [w * 0.92, h * 0.25 + J(r)], [w + J(r), h * 0.35], [w, h], [-w * 0.2, h + J(r)], [-w * 0.3, h * 0.92], [-w * 0.45, h + J(r)], [-w + J(r), h]);
+    return p;
+  }
   const makers = [block, shard, block, figure, shard, block];
+  const override = { 'Fuel & lubricants': can };
 
   function shapeFor(name, targetArea, idx) {
     const r = rng(seed(name));
-    const maker = makers[(idx + Math.floor(r() * 3)) % makers.length];
+    const maker = override[name] || makers[(idx + Math.floor(r() * 3)) % makers.length];
     const rot = (r() - 0.5) * 0.25;
     let pts = maker(r).map(([x, y]) => [x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot)]);
     const k = Math.sqrt(targetArea / area(pts));
