@@ -1,7 +1,7 @@
 // Military vs civic spending: duotone cut-out shapes, linked by closest amount.
 (async function () {
   const BLUE = '#0f4c9a', YELLOW = '#f5d77a';
-  const data = await (await fetch('data.json')).json();
+  const data = await (await fetch('data.json?v=' + Date.now(), { cache: 'no-store' })).json();
   const W = 1200, HALF = W / 2, PAD = 36;
 
   // ---------- seeded random ----------
