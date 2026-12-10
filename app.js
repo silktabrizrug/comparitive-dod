@@ -1,6 +1,6 @@
 // Military vs civic spending: duotone cut-out shapes, linked by closest amount.
 (async function () {
-  const BLUE = '#0f4c9a', YELLOW = '#f5d77a';
+  const BLUE = '#2e2b2a', YELLOW = '#fff25e';
   const data = await (await fetch('data.json?v=' + Date.now(), { cache: 'no-store' })).json();
   const W = 1200, HALF = W / 2, PAD = 36;
 
@@ -100,6 +100,11 @@
 
   // ---------- draw ----------
   const svg = d3.select('#stage').append('svg').attr('viewBox', `0 0 ${W} ${H}`);
+  // hand-cut wobble: turbulent displacement on the shape edges, re-seeded a few times a second
+  const filt = svg.append('defs').append('filter').attr('id', 'wobble').attr('x', '-5%').attr('y', '-5%').attr('width', '110%').attr('height', '110%');
+  const turb = filt.append('feTurbulence').attr('type', 'fractalNoise').attr('baseFrequency', 0.035).attr('numOctaves', 2).attr('seed', 1).attr('result', 'n');
+  filt.append('feDisplacementMap').attr('in', 'SourceGraphic').attr('in2', 'n').attr('scale', 4).attr('xChannelSelector', 'R').attr('yChannelSelector', 'G');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { let sd = 1; setInterval(() => { sd = (sd % 6) + 1; turb.attr('seed', sd); }, 140); }
   svg.append('rect').attr('width', W).attr('height', H).attr('fill', BLUE);
 
   const root = svg.append('g');
@@ -117,7 +122,7 @@
     .attr('tabindex', 0)
     .attr('aria-label', d => `${d.name}, ${fmt(d.amount)}. Closest: ${pairOf(d).name}, ${fmt(pairOf(d).amount)}`)
     .attr('transform', d => `translate(${d.x},${d.y})`);
-  g.append('path').attr('class', 'shape').attr('d', d => d.shape.d);
+  g.append('path').attr('class', 'shape').attr('filter', 'url(#wobble)').attr('d', d => d.shape.d);
 
   function wrap(text, maxChars) { const words = text.split(' '), lines = ['']; for (const w of words) { const cur = lines[lines.length - 1]; if ((cur + ' ' + w).trim().length > maxChars && cur) lines.push(w); else lines[lines.length - 1] = (cur + ' ' + w).trim(); } return lines; }
   g.each(function (d) {
