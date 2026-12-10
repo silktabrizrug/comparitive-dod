@@ -119,7 +119,7 @@
     linkLayer.append('g').attr('clip-path', `url(#${clip})`).selectAll('line').data(pairs).join('line')
       .attr('class', p => 'link p' + p.i)
       .attr('x1', p => p.a.x).attr('y1', p => p.a.y).attr('x2', p => p.b.x).attr('y2', p => p.b.y)
-      .attr('stroke', col).attr('stroke-width', 4).attr('opacity', 0);
+      .attr('stroke', col).attr('stroke-width', 1.25);
   });
 
   const g = root.append('g').selectAll('g').data(items).join('g')
@@ -145,7 +145,7 @@
     root.classed('dim', !!d);
     root.selectAll('.on').classed('on', false);
     if (d) {
-      root.selectAll('.p' + d.i).classed('on', true).raise();
+      root.selectAll('.p' + d.i).classed('on', true);
       linkLayer.selectAll('.link.p' + d.i).each(function () { this.parentNode.appendChild(this); });
     }
   }
@@ -153,4 +153,7 @@
    .on('mouseleave blur', () => show(null))
    .on('click', (e, d) => { e.stopPropagation(); show(d); }); // tap on touch screens
   svg.on('click', () => show(null));
+  // safety net: pointer over empty space or off the chart always clears the highlight
+  svg.on('pointermove', e => { if (!e.target.closest('.item')) show(null); });
+  svg.on('pointerleave', () => show(null));
 })();
