@@ -1,18 +1,24 @@
 :root { --blue: #2e2b2a; --yellow: #fff25e; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--blue); }
+html, body { margin: 0; background: linear-gradient(90deg, var(--blue) 50%, var(--yellow) 50%); }
 #stage { width: 100%; max-width: 1400px; margin: 0 auto; }
 svg { display: block; width: 100%; height: auto; }
 .item { cursor: pointer; }
 .item text { pointer-events: none; transition: fill .18s, opacity .18s; }
-.shape { fill: var(--yellow); stroke: var(--yellow); stroke-width: 0; transition: fill .18s, stroke-width .18s; }
 .name { font: 700 11px/1 Lato, sans-serif; }
 .amt { font: 700 14px/1 Lato, sans-serif; }
+/* left half: yellow on charcoal */
+.shape { fill: var(--yellow); stroke: var(--yellow); stroke-width: 0; transition: fill .18s, stroke-width .18s; }
 .ink-in { fill: var(--blue); }
 .ink-out { fill: var(--yellow); }
+/* right half: inverted, charcoal on yellow */
+.civic .shape { fill: var(--blue); stroke: var(--blue); }
+.civic .ink-in { fill: var(--yellow); }
+.civic .ink-out { fill: var(--blue); }
+/* hover: everything but the pair becomes an outline */
 .dim .item:not(.on) .shape { fill: transparent; stroke-width: 1; }
-.dim .item:not(.on) .ink-in { fill: var(--yellow); opacity: .75; }
-.link { transition: opacity .18s, stroke-width .18s; }
-.dim .link { opacity: .12 !important; }
-.dim .link.on { opacity: 1 !important; stroke-width: 4; }
+.dim .dod:not(.on) .ink-in { fill: var(--yellow); opacity: .75; }
+.dim .civic:not(.on) .ink-in { fill: var(--blue); opacity: .75; }
+.link { transition: opacity .18s; }
+.dim .link.on { opacity: 1 !important; }
 .item:focus { outline: none; }

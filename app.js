@@ -105,20 +105,25 @@
   const turb = filt.append('feTurbulence').attr('type', 'fractalNoise').attr('baseFrequency', 0.035).attr('numOctaves', 2).attr('seed', 1).attr('result', 'n');
   filt.append('feDisplacementMap').attr('in', 'SourceGraphic').attr('in2', 'n').attr('scale', 4).attr('xChannelSelector', 'R').attr('yChannelSelector', 'G');
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { let sd = 1; setInterval(() => { sd = (sd % 6) + 1; turb.attr('seed', sd); }, 140); }
-  svg.append('rect').attr('width', W).attr('height', H).attr('fill', BLUE);
+  svg.append('rect').attr('width', HALF).attr('height', H).attr('fill', BLUE);
+  svg.append('rect').attr('x', HALF).attr('width', HALF).attr('height', H).attr('fill', YELLOW);
+  const defs2 = svg.append('defs');
+  defs2.append('clipPath').attr('id', 'clipL').append('rect').attr('width', HALF).attr('height', H);
+  defs2.append('clipPath').attr('id', 'clipR').append('rect').attr('x', HALF).attr('width', HALF).attr('height', H);
 
   const root = svg.append('g');
   const linkLayer = root.append('g');
   const pairs = data.dod.map((_, i) => ({ a: byId['dod' + i], b: byId['civic' + i], i }));
-  [[null, YELLOW]].forEach(([clip, col]) => {
-    linkLayer.append('g').selectAll('line').data(pairs).join('line')
+  // each link drawn twice, clipped per half, so it inverts at the centre line
+  [['clipL', YELLOW], ['clipR', BLUE]].forEach(([clip, col]) => {
+    linkLayer.append('g').attr('clip-path', `url(#${clip})`).selectAll('line').data(pairs).join('line')
       .attr('class', p => 'link p' + p.i)
       .attr('x1', p => p.a.x).attr('y1', p => p.a.y).attr('x2', p => p.b.x).attr('y2', p => p.b.y)
-      .attr('stroke', col).attr('stroke-width', 1).attr('opacity', 0.35);
+      .attr('stroke', col).attr('stroke-width', 4).attr('opacity', 0);
   });
 
   const g = root.append('g').selectAll('g').data(items).join('g')
-    .attr('class', d => 'item p' + d.i)
+    .attr('class', d => 'item ' + d.side + ' p' + d.i)
     .attr('tabindex', 0)
     .attr('aria-label', d => `${d.name}, ${fmt(d.amount)}. Closest: ${pairOf(d).name}, ${fmt(pairOf(d).amount)}`)
     .attr('transform', d => `translate(${d.x},${d.y})`);
