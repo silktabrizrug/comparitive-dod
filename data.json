@@ -72,14 +72,14 @@
    "amount": 772000000.0
   },
   {
-   "name": "Justice Department",
-   "source": "Dept of Justice (DOJ)",
-   "amount": 333000000.0
+   "name": "NASA",
+   "source": "NASA",
+   "amount": 326000000.0
   },
   {
-   "name": "Homeland Security (misc)",
-   "source": "Dept of Homeland Security (DHS) - misc",
-   "amount": 285000000.0
+   "name": "Public transit (FTA)",
+   "source": "DOT - Federal Transit Administration",
+   "amount": 280000000.0
   },
   {
    "name": "Health Resources & Services",
@@ -92,9 +92,9 @@
    "amount": 188000000.0
   },
   {
-   "name": "State Department",
-   "source": "Dept of State (DOS)",
-   "amount": 157000000.0
+   "name": "Commerce Department",
+   "source": "Dept of Commerce (DOC)",
+   "amount": 153000000.0
   },
   {
    "name": "Federal Housing Admin",
@@ -142,9 +142,9 @@
    "amount": 30000000.0
   },
   {
-   "name": "Airport security (TSA)",
-   "source": "DHS - Transportation Security Admn (TSA)",
-   "amount": 13000000.0
+   "name": "Bureau of Engraving & Printing",
+   "source": "TREAS - Bureau of Engraving and Printing",
+   "amount": 20000000.0
   }
  ],
  "meta": {
