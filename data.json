@@ -1,0 +1,154 @@
+{
+ "dod": [
+  {
+   "name": "Research & development",
+   "amount": 754293368
+  },
+  {
+   "name": "Professional & management support",
+   "amount": 330875642
+  },
+  {
+   "name": "IT, comms & electronics",
+   "amount": 288553180
+  },
+  {
+   "name": "Aircraft & aircraft parts",
+   "amount": 231018973
+  },
+  {
+   "name": "Fuel & lubricants",
+   "amount": 187639252
+  },
+  {
+   "name": "Other equipment & materials",
+   "amount": 158824959
+  },
+  {
+   "name": "Facility operations & utilities",
+   "amount": 148149461
+  },
+  {
+   "name": "Maintenance, repair & modification",
+   "amount": 124648060
+  },
+  {
+   "name": "Medical",
+   "amount": 122568009
+  },
+  {
+   "name": "Construction & real property",
+   "amount": 100633182
+  },
+  {
+   "name": "Food, clothing & supplies",
+   "amount": 75981519
+  },
+  {
+   "name": "Vehicles, engines & parts",
+   "amount": 73805164
+  },
+  {
+   "name": "Transportation & travel",
+   "amount": 71378431
+  },
+  {
+   "name": "Weapons, ammunition & missiles",
+   "amount": 55162568
+  },
+  {
+   "name": "Ships & marine equipment",
+   "amount": 29565177
+  },
+  {
+   "name": "Education, training & media",
+   "amount": 12986299
+  }
+ ],
+ "civic": [
+  {
+   "name": "Other Medicare & Medicaid",
+   "source": "HHS - Othr Cent Medicare & Medicaid Serv",
+   "amount": 772000000.0
+  },
+  {
+   "name": "Justice Department",
+   "source": "Dept of Justice (DOJ)",
+   "amount": 333000000.0
+  },
+  {
+   "name": "Homeland Security (misc)",
+   "source": "Dept of Homeland Security (DHS) - misc",
+   "amount": 285000000.0
+  },
+  {
+   "name": "Health Resources & Services",
+   "source": "HHS - Health Resources & Services Admin",
+   "amount": 237000000.0
+  },
+  {
+   "name": "Federal crop insurance",
+   "source": "USDA - Federal Crop Insurance Corp Fund",
+   "amount": 188000000.0
+  },
+  {
+   "name": "State Department",
+   "source": "Dept of State (DOS)",
+   "amount": 157000000.0
+  },
+  {
+   "name": "Federal Housing Admin",
+   "source": "HUD - Federal Housing Admin (FHA)",
+   "amount": 148000000.0
+  },
+  {
+   "name": "Transportation (misc)",
+   "source": "Dept of Transportation (DOT) - misc",
+   "amount": 133000000.0
+  },
+  {
+   "name": "Other public health services",
+   "source": "HHS - Other Public Health Services",
+   "amount": 134000000.0
+  },
+  {
+   "name": "National Science Foundation",
+   "source": "National Science Foundation (NSF)",
+   "amount": 105000000.0
+  },
+  {
+   "name": "Universal Service Fund",
+   "source": "FCC - Universal Service Fund",
+   "amount": 71000000.0
+  },
+  {
+   "name": "Small Business Admin",
+   "source": "Small Business Administration (SBA)",
+   "amount": 83000000.0
+  },
+  {
+   "name": "Fish, wildlife & parks",
+   "source": "DOI - Fish and Wildlife and Parks",
+   "amount": 64000000.0
+  },
+  {
+   "name": "Supplemental Security Income",
+   "source": "SSA - Supplemental Security Income",
+   "amount": 55000000.0
+  },
+  {
+   "name": "Civil service retirement",
+   "source": "OPM - Civil Serv Retirement & Disability",
+   "amount": 30000000.0
+  },
+  {
+   "name": "Airport security (TSA)",
+   "source": "DHS - Transportation Security Admn (TSA)",
+   "amount": 13000000.0
+  }
+ ],
+ "meta": {
+  "dod": "USAspending DoD contract obligations, Nov 10-16 2025",
+  "civic": "Daily Treasury Statement withdrawals, Nov 10-14 2025"
+ }
+}

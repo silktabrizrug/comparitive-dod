@@ -1,0 +1,18 @@
+:root { --blue: #0b4c9a; --yellow: #f7d77c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--blue); }
+#stage { width: 100%; max-width: 1400px; margin: 0 auto; }
+svg { display: block; width: 100%; height: auto; }
+.item { cursor: pointer; }
+.item text { pointer-events: none; transition: fill .18s, opacity .18s; }
+.shape { fill: var(--yellow); stroke: var(--yellow); stroke-width: 0; transition: fill .18s, stroke-width .18s; }
+.name { font: 700 11px/1 Lato, sans-serif; }
+.amt { font: 700 14px/1 Lato, sans-serif; }
+.ink-in { fill: var(--blue); }
+.ink-out { fill: var(--yellow); }
+.dim .item:not(.on) .shape { fill: transparent; stroke-width: 1; }
+.dim .item:not(.on) .ink-in { fill: var(--yellow); opacity: .75; }
+.link { transition: opacity .18s, stroke-width .18s; }
+.dim .link { opacity: .12 !important; }
+.dim .link.on { opacity: 1 !important; stroke-width: 4; }
+.item:focus { outline: none; }
